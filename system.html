@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Дизайн-система · Игорь Ярмизин</title>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="system.css">
+  <style>
+    header, section, footer { padding: var(--gutter); }
+    header, section { border-bottom: var(--rule); }
+    header .label { transform: rotate(-2deg); margin-bottom: var(--space-8); }
+    .section-title { margin-bottom: var(--space-6); }
+    .return { display: flex; padding: 1.25rem var(--gutter); background: var(--gold); border-bottom: var(--rule); font-weight: 850; text-transform: uppercase; }
+    #palette { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(150px,100%),1fr)); gap: var(--space-4); }
+    .swatch { display: flex; flex-direction: column; justify-content: flex-end; padding: 1rem; text-align: left; min-height: 9rem; }
+    .swatch code { font-size: .9rem; }
+    .sample, .controls { display: flex; flex-wrap: wrap; gap: var(--space-6); align-items: center; }
+    .sample { padding-block: 1.5rem; justify-content: space-between; }
+    .sample + .sample { border-top: 1px solid; }
+    .sample .section-title { margin: 0; }
+    .sample .caption { flex-basis: 12rem; }
+    .controls + .controls { margin-top: 2rem; }
+    #spacing { display: flex; gap: 1.5rem; flex-wrap: wrap; align-items: end; padding-block: 1.5rem; }
+    #spacing span::before { content:''; display: block; width: 100%; margin-bottom: .5rem; height: var(--size); border: var(--edge); background: var(--mint); }
+    .box { width: 8rem; padding: 1.5rem 1rem; border: var(--edge); text-align: center; background: var(--white); }
+    .demos { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-8); }
+    .demos figure { background: white; }
+    .demos img { aspect-ratio: 1.8; object-fit: cover; width: 100%; border-bottom: var(--edge); }
+    figcaption { padding: 1.25rem; }
+    figcaption p { margin-bottom: .5rem; }
+    #feedback { margin-top: 1.75rem; }
+    @media (max-width: 760px) {
+      .demos { grid-template-columns: 1fr; }
+      .sample { gap: .75rem; }
+      .controls { gap: 1rem; }
+      .display { font-size: 10cqw; }
+    }
+  </style>
+</head>
+<body>
+  <main class="frame">
+    <a class="return" href="index.html">Портфолио Игоря Ярмизина</a>
+    <header class="graph-paper">
+      <span class="label">Визуальный стиль</span>
+      <h1 class="display">Дизайн-система</h1>
+    </header>
+    <section>
+      <h2 class="section-title">Палитра</h2>
+      <div id="palette"></div>
+      <p class="caption" role="status" id="feedback">Нажмите на цвет, чтобы скопировать HEX</p>
+    </section>
+    <section>
+      <h2 class="section-title">Типографика</h2>
+      <div class="sample"><span class="display">Дизайнер</span><span class="caption">Inter Black<br>Главный заголовок</span></div>
+      <div class="sample"><span class="section-title">Проекты</span><span class="caption">Inter Black<br>Заголовок раздела</span></div>
+      <div class="sample"><span class="card-title">Айдентика Тамбова</span><span class="caption">Inter Black<br>Заголовок карточки</span></div>
+      <div class="sample"><span class="copy">Пчела из герба Тамбова стала основой логотипа.</span><span class="caption">Inter Medium<br>Основной текст</span></div>
+      <div class="sample"><span class="caption">Графика и веб-дизайн</span><span class="caption">Моноширинный<br>Подпись</span></div>
+    </section>
+    <section class="graph-paper">
+      <h2 class="section-title">Отступы и тени</h2>
+      <div class="caption" id="spacing"></div>
+      <div class="controls">
+        <span class="box caption" style="box-shadow:var(--shadow-sm)">3 px</span>
+        <span class="box caption" style="box-shadow:var(--shadow)">5 px</span>
+        <span class="box caption" style="box-shadow:var(--shadow-lg)">8 px</span>
+      </div>
+    </section>
+    <section>
+      <h2 class="section-title">Компоненты</h2>
+      <div class="controls">
+        <a class="action primary" href="index.html#projects">Смотреть проекты</a>
+        <a class="action" href="index.html#about">Обо мне</a>
+        <span class="label">Привет, я Игорь!</span>
+      </div>
+      <div class="controls" role="group" aria-label="Фильтр примеров">
+        <button class="filter" aria-pressed="true" data-filter="all">Все</button>
+        <button class="filter" aria-pressed="false" data-filter="brand">Айдентика</button>
+        <button class="filter" aria-pressed="false" data-filter="web">Веб-дизайн</button>
+      </div>
+      <div class="controls demos">
+        <figure class="lift" data-kind="brand">
+          <img src="assets/tambov-sign.webp" alt="Указатель к усадьбе Асеевых">
+          <figcaption><p class="caption">Айдентика</p><h3 class="card-title">Тамбов</h3></figcaption>
+        </figure>
+        <figure class="lift" data-kind="web">
+          <img src="assets/matcha.webp" alt="Макет сайта о матче">
+          <figcaption><p class="caption">Веб-дизайн</p><h3 class="card-title">Лендинг матчи</h3></figcaption>
+        </figure>
+      </div>
+    </section>
+    <footer><a class="action primary" href="index.html">К портфолио</a></footer>
+  </main>
+  <script>
+    const tokens = getComputedStyle(document.documentElement);
+    const colors = {gold:"Акцент", mint:"Бирюза", pink:"Розовый", ink:"Текст", paper:"Бумага", white:"Белый"};
+    for (const [name, title] of Object.entries(colors)) {
+      const color = tokens.getPropertyValue("--" + name).trim().toUpperCase();
+      const button = document.createElement("button");
+      button.className = "swatch lift";
+      button.style.backgroundColor = color;
+      if (name === "ink") button.style.color = "var(--white)";
+      button.innerHTML = "<strong>" + title + "</strong><code>" + color + "</code>";
+      button.onclick = async () => {
+        const feedback = document.getElementById("feedback");
+        try {
+          await navigator.clipboard.writeText(color);
+          feedback.textContent = "Скопировано " + color;
+        } catch {
+          feedback.textContent = "Код цвета " + color;
+        }
+      };
+      document.getElementById("palette").append(button);
+    }
+    for (const step of [1,2,3,4,6,8,12,16]) {
+      const sample = document.createElement("span");
+      sample.style.setProperty("--size", "var(--space-" + step + ")");
+      sample.textContent = step * 4 + " px";
+      document.getElementById("spacing").append(sample);
+    }
+    const filters = document.querySelectorAll(".filter");
+    filters.forEach(button => button.onclick = () => {
+      filters.forEach(item => item.setAttribute("aria-pressed", item === button));
+      const key = button.dataset.filter;
+      document.querySelectorAll("[data-kind]").forEach(card => {
+        card.hidden = key !== "all" && key !== card.dataset.kind;
+      });
+    });
+  </script>
+</body>
+</html>
